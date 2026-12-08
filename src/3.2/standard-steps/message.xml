@@ -1,8 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<step-identity name="message"
-               xsi:schemaLocation="http://www.xtpxlib.nl/ns/xprocref ../../../xsd/xprocref.xsd"
-               version-idref="v32"
-               base-version-idref="v31"
-               href-specification="{$BASELINK-STANDARD-STEPS-V32}#c.message"
-               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-               xmlns="http://www.xtpxlib.nl/ns/xprocref"/>
+<step-identity name="message" xsi:schemaLocation="http://www.xtpxlib.nl/ns/xprocref ../../../xsd/xprocref.xsd" version-idref="v32"
+  base-version-idref="v31" href-specification="{$BASELINK-STANDARD-STEPS-V32}#c.message" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.xtpxlib.nl/ns/xprocref">
+
+  <!-- ======================================================================= -->
+
+  <signature>
+
+    <input port="source" sequence="true" content-types="any" primary="true">
+      <description>
+        <para>The source document(s).</para>
+      </description>
+    </input>
+
+    <output port="result" sequence="true" content-types="any" primary="true">
+      <description>
+        <para>The resulting document(s). These will be exactly the same as what appeared on the <port>source</port> port.</para>
+      </description>
+    </output>
+
+    <option name="select" required="true" as="item()*">
+      <description>
+        <para>The message(s) to produce.</para>
+        <para>If this option is a sequence of more than one item, each item is treated as a distinct invocation of <step/>.</para>
+        <para>The name of the option suggests that its values are interpreted as an XPath expressions. However, it is not. The values are turned into
+          strings and used as the messages.</para>
+      </description>
+    </option>
+
+    <option name="test" required="false" as="xs:boolean" select="true()">
+      <description>
+        <para>If <code>true</code>, the message in the <option>select</option> attribute is produced.</para>
+      </description>
+    </option>
+
+  </signature>
+
+  <!-- ======================================================================= -->
+
+  <summary>
+    <para>The <step/> step produces a message that is, usually, printed on the console. The effect (when the <option>test</option> option is
+        <code>true</code>) is the same as using a <code>message</code>/<code>p:message</code> attribute on a step.</para>
+  </summary>
+
+  <!-- ======================================================================= -->
+
+  <description>
+    <para>Steps in general can produce messages by using the <code>message</code> (for steps in the XProc namespace) or <code>p:message</code> (for
+      steps in other namespaces) attribute. What &#x201c;produce&#x201d; here actually means is implementation-defined and therefore depends on the
+      XProc processor used. However, usually it means &#x201c;printed on the console&#x201d; and/or &#x201c;output through
+      <code>stdout</code>&#x201d;: a command-line message appears when the processor executes the step.</para>
+
+    <para>The <step/> step is an alternative way to produce these messages. When the <option>test</option> option is <code>true</code> (default), the
+      values of the <code>select</code> option are turned into strings and are produced/shown as a messages. If the <option>test</option> option is
+        <code>false</code>, nothing happens.</para>
+
+    <para>What appears on your console depends on what you pass to the <option>select</option> option of <step/>:</para>
+    <itemizedlist>
+      <listitem>
+        <para>Atomic values (string, number, date, etc.) are turned into their string representations.</para>
+      </listitem>
+      <listitem>
+        <para>Attributes are turned into their string value (the value of the attribute).</para>
+      </listitem>
+      <listitem>
+        <para>Other types of nodes (document node, element, etc.) are serialized (with indentation). This means that, for instance, an XML element
+          comes out as XML in angle-bracket notation (and not as its string value).</para>
+      </listitem>
+      <listitem>
+        <para>Maps and arrays are turned into their JSON representation (with indentation).</para>
+      </listitem>
+      <listitem>
+        <para>Anything else is ignored.</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>If you pass a sequence of multiple items to the <option>select</option> option, each item is treated as a separate invocation of <step/>. So
+      this means that:</para>
+
+    <programlisting><![CDATA[<p:message>
+  <p:with-option name="select" select="('a', 'b')"
+</p:message>]]>
+    </programlisting>
+
+    <para>Behaves exactly the same as:</para>
+    
+    <programlisting><![CDATA[<p:message>
+  <p:with-option name="select" select="'a'"
+</p:message>
+<p:message>
+  <p:with-option name="select" select="'b'"
+</p:message>]]>
+    </programlisting>
+    
+    <para>Or:</para>
+
+    <programlisting><![CDATA[<p:message select="a"/>
+<p:message select="b"/>]]>    
+    </programlisting>
+
+    <para>The step itself, irrespective of the value of the <option>test</option> option, simply passes what it gets on its <port>source</port> port
+      unaltered to its <port>result</port> port. In other words, it acts as a <step-ref name="p:identity"/> step.</para>
+
+  </description>
+
+  <!-- ======================================================================= -->
+
+
+</step-identity>

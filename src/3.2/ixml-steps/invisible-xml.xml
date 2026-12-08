@@ -1,8 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<step-identity name="invisible-xml"
-               xsi:schemaLocation="http://www.xtpxlib.nl/ns/xprocref ../../../xsd/xprocref.xsd"
-               version-idref="v32"
-               base-version-idref="v31"
-               href-specification="{$BASELINK-IXML-STEPS-V32}#c.ixml"
-               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-               xmlns="http://www.xtpxlib.nl/ns/xprocref"/>
+<step-identity name="invisible-xml" xsi:schemaLocation="http://www.xtpxlib.nl/ns/xprocref ../../../xsd/xprocref.xsd" version-idref="v32"
+  base-version-idref="v31" href-specification="{$BASELINK-IXML-STEPS-V32}#c.ixml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.xtpxlib.nl/ns/xprocref">
+
+  <!-- ======================================================================= -->
+
+  <signature>
+
+    <input port="grammar" sequence="true" content-types="text xml" primary="false">
+      <description>
+        <para>One of the following:</para>
+        <itemizedlist>
+          <listitem>
+            <para>A single document containing the <link xlink:href="https://invisiblexml.org/1.0/" role="newpage">invisible XML grammar</link> to use
+              for parsing the document on the <port>source</port> port. This grammar can either be in text or XML format.</para>
+          </listitem>
+          <listitem>
+            <para>If empty, the document on the <port>source</port> must contain a valid <link xlink:href="https://invisiblexml.org/1.0/"
+                role="newpage">invisible XML grammar</link>. This is converted to its XML representation and returned on the <port>result</port> port.
+              See <example-ref idref="parse-ixml"/> for an example.</para>
+          </listitem>
+        </itemizedlist>
+      </description>
+    </input>
+
+    <input port="source" primary="true" content-types="any -xml -html" sequence="true">
+      <description>
+        <para>The source document to parse using the <link xlink:href="https://invisiblexml.org/1.0/" role="newpage">invisible XML grammar</link>
+          provided on the <port>grammar</port> port.</para>
+        <para>If no documents appear on this port (<tag>p:empty</tag>), an empty string is used. Providing more than one document is not
+          allowed.</para>
+        <para>If the <port>grammar</port> port is empty, this must contain a valid <link xlink:href="https://invisiblexml.org/1.0/" role="newpage"
+            >invisible XML grammar</link>. See the description of the <port>grammar</port> port.</para>
+      </description>
+    </input>
+
+    <output port="result" sequence="true" content-types="any" primary="true">
+      <description>
+        <para>The result of parsing the document on the <port>source</port> port.</para>
+      </description>
+    </output>
+
+    <option name="parameters" as="map(xs:QName, item()*)?" required="false">
+      <description>
+        <para>Parameters used to control the parsing. The XProc specification does not define any parameters for this option. A specific XProc
+          processor (or parser used) might define its own.</para>
+      </description>
+    </option>
+
+    <option name="fail-on-error" as="xs:boolean" select="true()" required="false">
+      <description>
+        <para>Determines what happens if the document cannot be parsed:</para>
+        <itemizedlist>
+          <listitem>
+            <para>If <code>true</code>, error <step-error-ref code="XC0205"/> is raised.</para>
+          </listitem>
+          <listitem>
+            <para>If <code>false</code>, the step always succeeds. The <link xlink:href="https://invisiblexml.org/1.0/" role="newpage">invisible XML
+                specification</link> provides a mechanism to identify failed parses in the output.</para>
+          </listitem>
+        </itemizedlist>
+      </description>
+    </option>
+
+  </signature>
+
+  <!-- ======================================================================= -->
+
+  <step-errors>
+    <step-error code="XC0212"/>
+    <step-error code="XC0213"/>
+    <step-error code="XC0211"/>
+    <step-error code="XC0205"/>
+  </step-errors>
+
+  <!-- ======================================================================= -->
+
+</step-identity>

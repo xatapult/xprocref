@@ -1027,6 +1027,12 @@
       <para>It is a dynamic error if the grammar provided is not a valid Invisible XML grammar.</para>
     </description>
   </error>
+  <error code="XC0213">
+    <!-- == p:invisible-xml == -->
+    <description>
+      <para>It is a dynamic error if more than one document appears on the <port>source</port> port.</para>
+    </description>
+  </error>
 
   <!-- ======================================================================= -->
   <!-- Errors for: dynamic pipeline execution steps -->
