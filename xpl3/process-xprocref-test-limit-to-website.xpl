@@ -21,7 +21,7 @@
 
   <!-- ================================================================== -->
 
-  <p:option name="limit-to-steps" as="xs:string*" select="('xslt')">
+  <p:option name="limit-to-steps" as="xs:string*" select="('directory-list')">
     <p:documentation>The steps to process.</p:documentation>
   </p:option>
   

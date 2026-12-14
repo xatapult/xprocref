@@ -24,12 +24,12 @@
 ## Introduction<a name="section-d25e8"/>
 
 
-<image src="../resources/web/images/logo.png" width="20%"/>
+<image src="../resources/web/images/logo.png" width="15%"/>
 
 XprocRef is an initiative to publish a website with descriptions for the XProc \(3.0 and later) steps in a more user\-friendly way than in the
       official specification. It is an initiative of Erik Siegel \([Xatapult Content Engineering](https://www.xatapult.nl)).
 
-There is an underlying reason for this. In 2020 I published a book called “XProc 3.0 \- Programmer Reference” \(for sale [here](https://xmlpress.net/publications/xproc-3-0/)):
+There is an underlying reason for this. In 2020 I published a book called “XProc 3.0 \- Programmer Reference” \(for sale [here](https://xmlpress.net/publications/xproc-3-0)):
 
 
 <image src="../resources/web/images/bookcover.png" width="15%"/>
@@ -65,14 +65,14 @@ Appendices A and B in the book describe the step library. However, due to time c
 ***Processing the markup into the website and PDF***
 
 
-* Everything is based on XProc 3.0 pipelines \(using XSLT 3.0 under the hood).<br/>**Note:** The pipelines are currently \(2026\-06\-04) processed by the MorganaXproc\-III EE \(Enterprise Edition) processor. The SE \(Standard Edition) processor will not do the job because some steps are used that are available in the EE version only.
+* Everything is based on XProc 3.0 pipelines \(using XSLT 3.0 under the hood).<br/>**Note:** The pipelines are currently \(2026\-12\-14) processed by the MorganaXproc\-III EE \(Enterprise Edition) processor. The SE \(Standard Edition) processor will not do the job because some steps are used that are available in the EE version only.
 * The pipelines to run are in the `xprocref/xpl3/` directory. Their names should be reasonably self\-explaining. If not, read the header documentation.
 * Underlying pipelines are in `xprocref/xpl3mod/`. The main one is `xprocref/xpl3mod/process-xprocref-to-website.xpl` that takes care of everything.
 * Processing makes heavy use of the facilities provided some other open source components published by [Xatapult](https://www.xatapult.nl):
 
-  *  [Xtpxlib Common](https://common.xtpxlib.org/) 
-  *  [Xtpxlib Container](https://container.xtpxlib.org/) 
-  *  [Xtpxlib Xdoc](https://xdoc.xtpxlib.org/) 
+  *  [Xtpxlib Common](https://common.xtpxlib.org) 
+  *  [Xtpxlib Container](https://container.xtpxlib.org) 
+  *  [Xtpxlib Xdoc](https://xdoc.xtpxlib.org) 
 
 
 -----
@@ -94,7 +94,7 @@ This is not documented \(yet). Please refer to the schema \(`<step>` element) in
 For any element in the XprocRef markup that can contain text, the following applies:
 
 
-* The basic language is DocBook 5 \(the [xtpxlib\-xdoc dialect](https://xdoc.xtpxlib.org/6_DocBook_dialect.html)), with [xtpxlib\-xdoc](https://xdoc.xtpxlib.org/) extensions. These extensions can be used to, for instance, create descriptions of XML elements.
+* The basic language is DocBook 5 \(the [xtpxlib\-xdoc dialect](https://xdoc.xtpxlib.org/6_DocBook_dialect.html)), with [xtpxlib\-xdoc](https://xdoc.xtpxlib.org) extensions. These extensions can be used to, for instance, create descriptions of XML elements.
 * Elements do *not* have to be in the DocBook namespace. Any element that is not in the DocBook 5 \(`http://docbook.org/ns/docbook`) or xtpxlib\-xdoc \(`http://www.xtpxlib.nl/ns/xdoc`) namespace is automatically changed into the DOcBook namespace. 
 * Any non\-empty text element that is a direct child of the encompassing element is supposed to be in simple Markdown \(see [here](https://xdoc.xtpxlib.org/5_XProc_3.0_support.html#xpl3-xtpxlib-xdoc.mod.xpl)) and transformed into DocBook automatically. 
 * There are several additional elements that can be used on top of the normal DocBook and xtpxlib\-xdoc elements. See [XprocRef specific DocBook extensions](#xprocref-docbook-extensions).

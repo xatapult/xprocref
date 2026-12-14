@@ -7,7 +7,7 @@
 
   <section>
     <title>Introduction</title>
-    <image href="../../resources/web/images/logo.png" scale="20%"/>
+    <image href="../resources/web/images/logo.png" scale="15%"/>
 
     <para>XprocRef is an initiative to publish a website with descriptions for the XProc (3.0 and later) steps in a more user-friendly way than in the
       official specification. It is an initiative of Erik Siegel (<link href="https://www.xatapult.nl">Xatapult Content Engineering</link>).</para>
@@ -15,7 +15,7 @@
     <para>There is an underlying reason for this. In 2020 I published a book called &#x201c;XProc 3.0 - Programmer Reference&#x201d; (for sale <link
         href="https://xmlpress.net/publications/xproc-3-0/">here</link>):</para>
 
-    <image href="../../resources/web/images/bookcover.png" scale="15%"/>
+    <image href="../resources/web/images/bookcover.png" scale="15%"/>
 
     <para>Appendices A and B in the book describe the step library. However, due to time constraints, the step descriptions were copied from the
       formal XProc specification. This leaves much to be desired for users of the language: the specification is aimed at XProc processor
