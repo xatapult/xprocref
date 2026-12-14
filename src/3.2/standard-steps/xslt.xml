@@ -1,8 +1,136 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<step-identity name="xslt"
-               xsi:schemaLocation="http://www.xtpxlib.nl/ns/xprocref ../../../xsd/xprocref.xsd"
-               version-idref="v32"
-               base-version-idref="v31"
-               href-specification="{$BASELINK-STANDARD-STEPS-V32}#c.xslt"
-               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-               xmlns="http://www.xtpxlib.nl/ns/xprocref"/>
+<step-identity name="xslt" xsi:schemaLocation="http://www.xtpxlib.nl/ns/xprocref ../../../xsd/xprocref.xsd" version-idref="v32"
+  base-version-idref="v31" href-specification="{$BASELINK-STANDARD-STEPS-V32}#c.xslt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.xtpxlib.nl/ns/xprocref">
+
+  <!-- ======================================================================= -->
+
+
+  <signature>
+
+    <input port="source" content-types="any" sequence="true" primary="true">
+      <description>
+        <para>The source document(s) to transform. What exactly happens with these documents depends on the XSLT stylesheet version. See below.</para>
+      </description>
+    </input>
+
+    <input port="stylesheet" content-types="xml" primary="false" sequence="false">
+      <description>
+        <para>The XSLT stylesheet to invoke.</para>
+      </description>
+    </input>
+
+    <output port="result" primary="true" sequence="true" content-types="any">
+      <description>
+        <para>The principal resulting document(s) of the transformation.</para>
+      </description>
+    </output>
+
+    <output port="secondary" sequence="true" content-types="any" primary="false">
+      <description>
+        <para>Any secondary documents created by the transformation.</para>
+        <para>Starting with XSLT version&#160;2.0, you can use the XSLT <tag>xsl:result-document</tag> instruction for this.</para>
+      </description>
+    </output>
+
+    <option name="parameters" as="map(xs:QName, item()*)?" required="false">
+      <description>
+        <para>A map with parameter-names and corresponding values to pass as global parameters to the XSLT stylesheet.</para>
+      </description>
+    </option>
+
+    <option name="static-parameters" as="map(xs:QName, item()*)?" required="false">
+      <description>
+        <para>A map with parameter-names and corresponding values to pass as static parameters to the XSLT stylesheet.</para>
+        <para>Static stylesheet parameters are supported starting XSLT version&#160;3.0.</para>
+      </description>
+    </option>
+
+    <option name="global-context-item" as="item()?" required="false">
+      <description>
+        <para>This explicitly sets the global context item for the XSLT stylesheet: the data the stylesheet starts working on. If you don&#x2019;t use
+          this option, the global context item is determined by what appears on the <port>source</port> port.</para>
+        <para>Setting the global context item is supported starting XSLT version&#160;3.0.</para>
+      </description>
+    </option>
+
+    <option name="populate-default-collection" as="xs:boolean?" select="true()" required="false">
+      <description>
+        <para>XSLT stylesheets have a <emphasis>default collection</emphasis>, accessible using the XPath <link
+            xlink:href="https://www.w3.org/TR/xpath-functions-31/#func-collection" role="newpage">collection()</link> function. If you set this option
+          to <code>true</code>, the documents appearing on the <port>source</port> port become the default collection.</para>
+        <para>Collections are supported starting XSLT version&#160;2.0.</para>
+      </description>
+    </option>
+
+    <option name="initial-mode" as="xs:QName?" required="false">
+      <description>
+        <para>If this option is set, the XSLT stylesheet starts processing in the given mode.</para>
+        <para>Modes are supported starting XSLT version&#160;2.0.</para>
+      </description>
+    </option>
+
+    <option name="output-base-uri" as="xs:anyURI?" required="false">
+      <description>
+        <para>Explicitly sets the base URI for the stylesheet result(s). What exactly happens depends on the XSLT stylesheet version. See
+          below.</para>
+      </description>
+    </option>
+
+    <option name="version" as="xs:string?" required="false">
+      <description>
+        <para>Explicitly sets the XSLT stylesheet version. Probable values are <code>1.0</code>, <code>2.0</code> or <code>3.0</code>.</para>
+        <para>If this option is not set, officially the XSLT version used is implementation-defined and therefore depends on the XProc processor used.
+          However, most likely the XProc processor will use the stylesheet version as indicated on the stylesheet root element (the
+            <code>xsl:stylesheet/@version</code> or <code>xsl:transform/@version</code> attribute).</para>
+      </description>
+    </option>
+
+    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+    <option name="template-name" as="xs:QName?" required="false">
+      <description>
+        <para>Usually, an XSLT stylesheet starts processing using &#x201c;apply-template invocation&#x201d;: it tries to find the most appropriate
+          matching template and starts processing there. However, if the <option>template-name</option> option is set, a &#x201c;call-template
+          invocation&#x201d; is performed: processing starts at that named template.</para>
+        <para/>
+        <para>Starting processing at a named template is supported starting XSLT version&#160;2.0.</para>
+      </description>
+    </option>
+
+    <option name="template-parameters" required="false" as="map(xs:QName, item()*)?">
+      <description>
+        <para>A map with parameter-names and corresponding values to pass as (ordinary, non-tunnel) parameters to the invoked template when the
+            <option>template-name</option> option is set.</para>
+        <para>Starting processing at a named template is supported starting XSLT version&#160;2.0.</para>
+      </description>
+    </option>
+
+    <option name="template-tunnel-parameters" required="false" as="map(xs:QName, item()*)?">
+      <description>
+        <para>A map with parameter-names and corresponding values to pass as tunnel parameters to the invoked template when the
+            <option>template-name</option> option is set.</para>
+        <para>Starting processing at a named template is supported starting XSLT version&#160;2.0.</para>
+      </description>
+    </option>
+
+  </signature>
+
+  <!-- ======================================================================= -->
+
+  <step-errors>
+    <step-error code="XC0038"/>
+    <step-error code="XC0093"/>
+    <step-error code="XC0095"/>
+    <step-error code="XC0096"/>
+    <step-error code="XC0008"/>
+    <step-error code="XC0056"/>
+    <step-error code="XC0121"/>
+    <step-error code="XC0094"/>
+    <step-error code="XC0007"/>
+    <step-error code="XC0039"/>
+    <step-error code="XC0105"/>
+    <step-error code="XC0097"/>
+  </step-errors>
+  
+</step-identity>

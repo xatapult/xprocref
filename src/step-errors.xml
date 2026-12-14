@@ -309,6 +309,13 @@
       <para>It is a dynamic error if the transformation is terminated by XSLT message termination.</para>
     </description>
   </error>
+  <error code="XC0097">
+    <!-- == p:xslt == -->
+    <description>
+      <para>It is a static error if either the <option>template-parameter</option>s option or the <option>template-tunnel-parameters</option> option
+        is provided and the <option>template-name</option> option is the empty sequence.</para>
+    </description>
+  </error>
   <error code="XC0098">
     <!-- == p:text-sort == -->
     <description>
